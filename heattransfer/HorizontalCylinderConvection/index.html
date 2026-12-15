@@ -3,17 +3,19 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-  <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
-  <meta content="ru-ru" http-equiv="Content-Language" />
-  <meta name="viewport" content="witdh=device-width, initial-scale=1.0">
-  <title>Исследование теплоотдачи</title>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+    <meta content="ru-ru" http-equiv="Content-Language" />
+    <meta name="viewport" content="witdh=device-width, initial-scale=1.0" />
+    <title>Исследование теплоотдачи горизонтальной трубы при свободном движении воздуха</title>
     <script src="code1.js"></script>
-	<script src="mathutils.js"></script>
-	<link rel="stylesheet" href="pstyles-light.css">
-		
+    <script src="mathutils.js"></script>
+    <!--copyright, www.sibsau.ru, d_zhuikov@sibsau.ru, 2024-->
+    <link id="theme" rel="stylesheet" type="text/css" href="pstyles-light.css" />
+    <script src="theme.js"></script>
 </head>
 
-<body bgcolor="#406025" onload="onInit()">
+<body>
+    <input class="fixed-top-right-btn" TYPE="button" VALUE="Theme" ONCLICK="SwitchTheme()" />
 
     <h2>
         ЛАБОРАТОРНАЯ РАБОТА.
@@ -112,14 +114,14 @@
                 <!--<a class="c-btn" rel=" noopener" ONCLICK="New()"><span>Новый эксперимент</span></a>-->
             </td>
             <td>
-                <input id="iddoclick"  TYPE="button" VALUE="ЗАМЕР" width="300"  height="200" ONCLICK="Register()"  />
+                <input id="iddoclick" TYPE="button" VALUE="ЗАМЕР" width="300" height="200" ONCLICK="Register()" />
             </td>
         </tr>
     </table>
 
     <hr />
     <div id="idERROOR" class="error"></div>
-    
+
     <P>
         Результаты замеров для режима:<div id="idInfo"></div>
     </P>

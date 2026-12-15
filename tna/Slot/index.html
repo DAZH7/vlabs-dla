@@ -13,8 +13,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/logo_dla.png">
 
-    <title> Calculator of turbomachine elements </title>
-    <link id="theme" rel="stylesheet" type="text/css" href="pstyles.css">
+    <title> Исследование течения в полостях вращения</title>
+    <link id="theme" rel="stylesheet" type="text/css" href="pstyles-light.css" />
+    <script src="theme.js"></script>
     <script src="plotly-latest.min.js"></script>
     <!--<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>-->
 
@@ -32,12 +33,15 @@
     <script src="TurbinDisk.js"></script>
     <script src="VortexChamber.js"></script>
     <script src="hdxcode.js"></script>
+    <!--copyright, www.sibsau.ru, d_zhuikov@sibsau.ru, 2024-->
 </head>
 <body onload="onLoadPage()">
+    <input class="fixed-top-right-btn" TYPE="button" VALUE="Theme" ONCLICK="SwitchTheme()" />
 
-    <h1>Расчеты гидрогазодинамических элементов/каналов/трактов агрегатов турбомашин</h1>
-
+    <h2>Лабораторная работа. Исследование течения в полостях вращения</h2>
     <h4>Версия 1.20260119</h4>
+    <p><b>Цель:</b> проведение расчетов гидрогазодинамических параметров полостей вращения агрегатов ЖРД</p>
+
     <table class="menu">
         <tr>
             <td>
@@ -71,9 +75,6 @@
             </td>
             <td>
                 <input id="idinputexport" TYPE="button" VALUE="Экспорт результатов..." ONCLICK="ExportToFile()" />
-            </td>
-            <td>
-                <input TYPE="button" VALUE="Theme" ONCLICK="SwitchTheme()" />
             </td>
         </tr>
         <!-- <tr>

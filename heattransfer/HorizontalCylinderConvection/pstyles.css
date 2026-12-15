@@ -33,7 +33,9 @@ ol, li, p, label {
 table {
 border-collapse: collapse;
 }
-
+.menu {
+    background-color: #0d3301;
+}
 table, td {
     color: rgb(255, 255, 255);
     border: 1px solid white;
@@ -47,9 +49,13 @@ th {
     background-color: #0b0c45;
     color: white;
 }
-body
-{
-background-color: #1f1f1f;
+body {
+    background-color: #333;
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+    color: AliceBlue;
 }
 
 #myProgress {
@@ -68,13 +74,34 @@ background-color: #1f1f1f;
     font-size: 24px;
     font-weight:bold;
 }
-.licinfa {
-    background-color: black;
-    color:gray;
-    border: 1px solid black;
-    padding: 10px;
-    font-family: Times;
-    font-size: 12px;
+.comment {
+  color: rgb(128, 128, 128);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 12px;
+  font-weight:normal;
 }
 
+.licinfa {
+    color: darkgray;
+    border: 1px solid darkgray;
+    padding: 10px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 8px;
+}
+.fixed-top-right-btn {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 9999; /* Чтобы кнопка была поверх других элементов */
+    /* Базовое оформление    padding: 12px 20px; */
 
+    background-color: #0056b3;
+    color: #000000;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+    .fixed-top-right-btn:hover {
+        background-color: #445f8e;
+    }

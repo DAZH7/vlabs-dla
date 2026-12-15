@@ -52,7 +52,12 @@ th {
     color: black;
 }
 body {
-    background-color: #d9d9d9;
+    background-color: aliceblue;
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+    color: #333;
 }
 
 .error {
@@ -68,10 +73,26 @@ body {
   font-weight:normal;
 }
 .licinfa {
-    background-color: darkgray;
-    color:gray;
-    border: 1px solid black;
+    color: darkgray;
+    border: 1px solid darkgray;
     padding: 10px;
-    font-family: Times;
-    font-size: 12px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 8px;
+}
+.fixed-top-right-btn {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 9999; /* Чтобы кнопка была поверх других элементов */
+    /* Базовое оформление     padding: 12px 20px;*/
+
+    background-color: #0056b3;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.fixed-top-right-btn:hover {
+    background-color: #445f8e;
 }
