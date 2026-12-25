@@ -1,0 +1,324 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  background: #ffffff;
+  color: #111111;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Страницы ---------- */
+.page {
+  min-height: 100vh;
+  padding: 12px;
+  padding-top: 56px;
+  padding-bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page.hidden { display: none; }
+
+.page-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  z-index: 100;
+}
+
+.page-header h1, .page-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-actions {
+  display: flex;
+  gap: 6px;
+}
+    .page-actions input[type=password] {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #bbbbbb;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #ff0000;
+        font-size: 16px;
+        min-height: 44px;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+.btn-back {
+  padding: 6px 10px;
+  font-size: 18px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* ---------- Списки / карточки ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.card:active { background: #eef2ff; }
+
+.card-main { flex: 1; min-width: 0; }
+
+.card-title {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: #666666;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-arrow {
+  font-size: 22px;
+  color: #999999;
+  flex-shrink: 0;
+}
+
+.muted { color: #999999; font-style: italic; }
+
+.empty {
+  color: #888888;
+  font-size: 0.9em;
+  margin: 12px 0;
+  text-align: center;
+}
+
+/* ---------- Информация о группе на TabPage2 ---------- */
+.group-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.group-info label {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 6px;
+}
+
+.group-info label:first-child { margin-top: 0; }
+
+.group-info input {
+  padding: 10px 12px;
+  border: 1px solid #bbbbbb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 15px;
+  width: 100%;
+}
+
+/* ---------- Форма на TabPage3 ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.form label {
+  font-size: 13px;
+  color: #555555;
+  margin-top: 6px;
+}
+
+.form label:first-child { margin-top: 0; }
+
+.form input {
+  padding: 12px 14px;
+  border: 1px solid #bbbbbb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 16px;
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- Кнопки ---------- */
+button {
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 1px solid #888888;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  min-height: 44px;
+}
+
+button:hover { background: #eeeef8; }
+button:active { background: #dde0f0; }
+button:disabled { opacity: 0.6; cursor: default; }
+
+.btn-primary {
+  background: #5600AC;
+  border-color: #5600AC;
+  color: #ffffff;
+  font-weight: 500;
+}
+.btn-primary:hover { background: #8c1dd8; }
+.btn-primary:active { background: #b116cf; }
+
+.btn-block { width: 100%; }
+
+.btn-del { color: #aa0000; }
+
+/* ---------- Нижняя панель действий ---------- */
+.page-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 12px;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  z-index: 100;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Кнопка темы ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 6px;
+  right: 6px;
+  z-index: 200;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  font-size: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Кнопка темы не должна перекрывать заголовок */
+.page-header { padding-right: 52px; }
+
+/* ---------- Планшеты/десктоп ---------- */
+@media (min-width: 600px) {
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 64px;
+  }
+  .page-header {
+    max-width: 640px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .page-footer {
+    max-width: 640px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Поиск ---------- */
+.search-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    position: sticky;
+    top: 48px;
+    z-index: 90;
+    background: #ffffff;
+    padding: 8px 0;
+}
+
+    .search-bar input[type=search] {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #bbbbbb;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #111111;
+        font-size: 16px;
+        min-height: 44px;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+        .search-bar input[type=search]::-webkit-search-cancel-button {
+            -webkit-appearance: none; /* убираем встроенный крестик Chrome/Safari */
+            appearance: none;
+        }
+
+.btn-clear {
+    display: none; /* показывается, когда фильтр активен */
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 16px;
+    border-radius: 50%;
+    color: #666666;
+}

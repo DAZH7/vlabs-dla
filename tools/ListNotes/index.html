@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Заметки</title>
+    <link rel="stylesheet" href="style.css" id="theme-light">
+    <link rel="stylesheet" href="style-dark.css" id="theme-dark" disabled>
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/logo.png">
+    <meta content="images/standard_color_128dp.png" itemprop="image" />
+
+
+    <script>(function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.getElementById('theme-dark').disabled = false;
+                    document.getElementById('theme-light').disabled = true;
+                }
+            } catch (e) { }
+        })();</script>
+    <script src="uxengine.js"></script>
+    <script src="encrypt_aes_pure.js"></script>
+
+
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Переключить тему">🌙</button>
+
+<!-- ============ TabPage1: список групп ============ -->
+<section class="page" id="tabPage1">
+    <header class="page-header">
+        <div class="page-actions">
+            <table class="menu">
+                <tr>
+                    <td>
+                        <img src="images/logo.png" width="48" style="background-color: transparent" />
+                    </td>
+                    <td>
+                        <h2><b>InfoSafe(v.261226)</b></h2>
+                    </td>
+                    <td>
+                        <input type="password" id="idpasswordi" placeholder="*">
+                    </td>
+                    <td>
+                        <button onclick="document.getElementById('fileInputBlob').click()" title="Загрузить ...">📂</button>
+                        <input type="file" id="fileInputBlob" accept=".amcsv" style="display:none" onchange="loadFromFileFromBlob(event)">
+                    </td>
+                    <td>
+                        <button onclick="saveToFile()" title="Сохранить...">💾</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </header>
+    <div class="search-bar">
+        <input type="search" id="groupSearchInput" placeholder="Поиск группы…"
+               autocomplete="off" oninput="applyGroupFilter()">
+        <button class="btn-clear" id="groupSearchClear" onclick="clearGroupFilter()"
+                title="Отменить фильтр" aria-label="Отменить фильтр">✕</button>
+    </div>
+    <h3>Группы данных</h3>
+    <div class="list" id="groupsList"></div>
+    <div class="page-footer">
+        <button class="btn-primary btn-block" onclick="addGroup()">+ Добавить группу</button>
+    </div>
+</section>
+
+<!-- ============ TabPage2: список ключей выбранной группы ============ -->
+<section class="page hidden" id="tabPage2">
+  <header class="page-header">
+    <button class="btn-back" onclick="goToPage1()">←</button>
+    <h2 id="page2Title">Группа</h2>
+    <div class="page-actions"></div>
+  </header>
+
+  <div class="group-info">
+      <label>Номер группы</label>
+      <input type="text" id="groupNumberInput" placeholder="Номер">
+      <label>Имя группы</label>
+      <input type="text" id="groupNameInput" placeholder="Имя группы">
+      <label id="groupDtchanged"/>
+  </div>
+
+  <div class="list" id="pairsList"></div>
+
+  <div class="page-footer">
+    <button class="btn-primary btn-block" onclick="openNewPair()">+ Добавить пару</button>
+  </div>
+</section>
+
+<!-- ============ TabPage3: форма пары ключ-значение ============ -->
+<section class="page hidden" id="tabPage3">
+  <header class="page-header">
+    <button class="btn-back" onclick="goToPage2()">←</button>
+    <h2 id="page3Title">Пара</h2>
+    <div class="page-actions"></div>
+  </header>
+
+  <div class="form">
+      <label for="pairKeyInput">Ключ</label>
+      <input type="text" id="pairKeyInput" placeholder="Ключ">
+
+      <label for="pairValueInput">Значение</label>
+      <input type="text" id="pairValueInput" placeholder="Значение">
+      <label id="pairLabelDtChanhed"></label>
+
+      <div class="form-actions">
+          <button class="btn-primary btn-block" id="savePairBtn" onclick="onSavePair()">Сохранить</button>
+          <button class="btn-block" id="copyValueBtn" onclick="onCopyValue()">Копировать значение</button>
+          <button class="btn-back" onclick="goToPage2()">← Назад</button>
+      </div>
+  </div>
+</section>
+
+
+</body>
+</html>
