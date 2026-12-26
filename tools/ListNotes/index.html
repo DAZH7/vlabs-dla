@@ -34,26 +34,25 @@
 <section class="page" id="tabPage1">
     <header class="page-header">
         <div class="page-actions">
-            <table class="menu">
+            <table>
+                <tr>
+                    <td rowspan="2">
+                        <img src="images/logo.png" width="36" height="36" style="background-color: transparent" />
+                    </td>
+                    <td>
+                        <h2>InfoSafe</h2>
+                    </td>
+                </tr>
                 <tr>
                     <td>
-                        <img src="images/logo.png" width="48" style="background-color: transparent" />
-                    </td>
-                    <td>
-                        <h2><b>InfoSafe(v.261226)</b></h2>
-                    </td>
-                    <td>
-                        <input type="password" id="idpasswordi" placeholder="*">
-                    </td>
-                    <td>
-                        <button onclick="document.getElementById('fileInputBlob').click()" title="Загрузить ...">📂</button>
-                        <input type="file" id="fileInputBlob" accept=".amcsv" style="display:none" onchange="loadFromFileFromBlob(event)">
-                    </td>
-                    <td>
-                        <button onclick="saveToFile()" title="Сохранить...">💾</button>
+                        v.261226
                     </td>
                 </tr>
             </table>
+            <input type="password" id="idpasswordi" placeholder="*">
+            <button onclick="document.getElementById('fileInputBlob').click()" title="Загрузить ...">📂</button>
+            <input type="file" id="fileInputBlob" accept=".amcsv" style="display:none" onchange="loadFromFileFromBlob(event)">
+            <button onclick="saveToFile()" title="Сохранить...">💾</button>
         </div>
     </header>
     <div class="search-bar">

@@ -244,8 +244,14 @@ function renderPage3() {
     const g = groups[activeGroupIndex];
     if (!g) { goToPage1(); return; }
 
+    
+    let lpairs = 0;
+    if(g.pairs)
+        lpairs = g.pairs.length+1;
+    const id = ""+groups.length+"."+lpairs;
+    const newname = "заметка №"+id;
     const isNew = activePairIndex < 0;
-    const pair = isNew ? { key: '', value: '', dtchanged: getCurDateStr() } : g.pairs[activePairIndex]; //***
+    const pair = isNew ? { key: id, value: newname, dtchanged: getCurDateStr() } : g.pairs[activePairIndex]; //***
 
     document.getElementById('page3Title').textContent = isNew ? 'Новая пара' : 'Редактирование';
     document.getElementById('pairKeyInput').value = pair.key;
