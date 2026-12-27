@@ -54,20 +54,81 @@ body {
 .page-actions {
   display: flex;
   gap: 6px;
+  width: 100%;
 }
     .page-actions input[type=password] {
         flex: 1;
-        min-width: 0;
-        padding: 10px 12px;
+        width: 300px;
+        padding: 4px 4px;
         border: 1px solid #4a4a4a;
         border-radius: 8px;
         background: #1a1a1a;
         color: #b70000;
         font-size: 16px;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+.search-bar {
+  width: 100%;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    position: sticky;
+    top: 48px;
+    z-index: 90;
+    background: #1e1e1e;
+    padding: 8px 0;
+}
+
+    .search-bar input[type=search] {
+        flex: 1;
+        min-width: 0;
+        max-width: 640px;
+        padding: 10px 12px;
+        border: 1px solid #4a4a4a;
+        border-radius: 8px;
+        background: #1a1a1a;
+        color: #f0f0f0;
+        font-size: 16px;
         min-height: 44px;
         -webkit-appearance: none;
         appearance: none;
     }
+
+        .search-bar input[type=search]::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        
+button {
+  cursor: pointer;
+  padding: 6px 6px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1px solid #555555;
+  background: #2e2e2e;
+  color: #e4e4e4;
+}
+
+button:hover { background: #3a3a3a; }
+button:active { background: #454545; }
+button:disabled { opacity: 0.6; cursor: default; }
+
+.btn-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 16px;
+    border-radius: 50%;
+    color: #b0b0b0;
+}
+
 .btn-back {
   padding: 6px 10px;
   font-size: 18px;
@@ -194,21 +255,6 @@ body {
   margin-top: 12px;
 }
 
-button {
-  cursor: pointer;
-  padding: 10px 14px;
-  border: 1px solid #555555;
-  background: #2e2e2e;
-  color: #e4e4e4;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: inherit;
-  min-height: 44px;
-}
-
-button:hover { background: #3a3a3a; }
-button:active { background: #454545; }
-button:disabled { opacity: 0.6; cursor: default; }
 
 .btn-primary {
     background: #5600AC;
@@ -276,45 +322,48 @@ button:disabled { opacity: 0.6; cursor: default; }
     transform: translateX(-50%);
   }
 }
-.search-bar {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    position: sticky;
-    top: 48px;
-    z-index: 90;
-    background: #1e1e1e;
-    padding: 8px 0;
+
+.page-actions-bar {
+  position: fixed;
+  top: 48px;
+  left: 0; right: 0;
+  z-index: 95;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #1e1e1e;
+  border-bottom: 1px solid #333333;
 }
 
-    .search-bar input[type=search] {
-        flex: 1;
-        min-width: 0;
-        padding: 10px 12px;
-        border: 1px solid #4a4a4a;
-        border-radius: 8px;
-        background: #1a1a1a;
-        color: #f0f0f0;
-        font-size: 16px;
-        min-height: 44px;
-        -webkit-appearance: none;
-        appearance: none;
-    }
-
-        .search-bar input[type=search]::-webkit-search-cancel-button {
-            -webkit-appearance: none;
-            appearance: none;
-        }
-
-.btn-clear {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    padding: 0;
-    font-size: 16px;
-    border-radius: 50%;
-    color: #b0b0b0;
+.page-actions-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 6px;
+  border: 1px solid #4a4a4a;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
 }
+
+.page-actions-bar button {
+  padding: 6px 6px;
+  white-space: nowrap;
+}
+
+.text-output {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #242424;
+  color: #e4e4e4;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.text-output.hidden { display: none; }

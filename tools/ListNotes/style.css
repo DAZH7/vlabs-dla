@@ -54,11 +54,12 @@ body {
 .page-actions {
   display: flex;
   gap: 6px;
+  width: 100%;
 }
     .page-actions input[type=password] {
         flex: 1;
-        min-width: 0;
-        padding: 10px 12px;
+        width: 300px;
+        padding: 4px 4px;
         border: 1px solid #bbbbbb;
         border-radius: 8px;
         background: #ffffff;
@@ -199,14 +200,13 @@ body {
 /* ---------- Кнопки ---------- */
 button {
   cursor: pointer;
-  padding: 10px 14px;
+  padding: 4px 4px;
   border: 1px solid #888888;
   background: #ffffff;
   color: #111111;
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
-  min-height: 44px;
 }
 
 button:hover { background: #eeeef8; }
@@ -294,6 +294,7 @@ button:disabled { opacity: 0.6; cursor: default; }
     .search-bar input[type=search] {
         flex: 1;
         min-width: 0;
+        max-width: 640px;
         padding: 10px 12px;
         border: 1px solid #bbbbbb;
         border-radius: 8px;
@@ -322,3 +323,51 @@ button:disabled { opacity: 0.6; cursor: default; }
     border-radius: 50%;
     color: #666666;
 }
+/* ---------- Дополнительная панель page-actions ---------- */
+.page-actions-bar {
+  position: fixed;
+  top: 48px;                 /* сразу под page-header */
+  left: 0; right: 0;
+  z-index: 95;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.page-actions-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #bbbbbb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 16px;
+  min-height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.page-actions-bar button {
+  min-height: 44px;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+/* Область вывода текста */
+.text-output {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #111111;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.text-output.hidden { display: none; }

@@ -49,11 +49,26 @@
                     </td>
                 </tr>
             </table>
-            <input type="password" id="idpasswordi" placeholder="*">
-            <button onclick="document.getElementById('fileInputBlob').click()" title="Загрузить ...">📂</button>
+            <button onclick="document.getElementById('fileInputBlob').click()" title="Загрузить ...">
+                    <img src="images/folder_explore.png" style="background-color: transparent" />                
+            </button>
             <input type="file" id="fileInputBlob" accept=".amcsv" style="display:none" onchange="loadFromFileFromBlob(event)">
-            <button onclick="saveToFile()" title="Сохранить...">💾</button>
+            <button onclick="saveToFile()" title="Сохранить...">
+                <img src="images/disk.png" style="background-color: transparent" />                
+            </button>
+            <input type="password" id="idpasswordi" placeholder="*">
         </div>
+        
+        <!-- 
+        <div class="page-actions-bar" id="textActionsBar">
+        <input type="text" id="textDataInput" placeholder="Введите текст данных…"
+                autocomplete="off">
+        <button id="textDataOutputBtn" onclick="outputTextData()">Вывести</button>
+        </div>
+
+        
+        <div class="text-output hidden" id="textOutput"></div> -->
+
     </header>
     <div class="search-bar">
         <input type="search" id="groupSearchInput" placeholder="Поиск группы…"
