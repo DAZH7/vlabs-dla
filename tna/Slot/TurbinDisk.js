@@ -15,8 +15,8 @@ class TurbinDiskInput {
 		this.P1 = 3e5;
 		this.T1 = 293;
 		this.nz = 0.01;
-		this.hl = 0.01; // высота лопатки
-		this.bt = 0.05; // ширина решетки
+		this.hl = 0.01; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+		this.bt = 0.05; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 		this.ModeDiskSlot = 1;
 		this.ModeBladeSlot = 2;
     }
@@ -53,8 +53,10 @@ class TurbinDisk extends RootObject {
 	{
 		super();
 
-		this.input = input;
-		this.name = input.name;
+		if (input) {
+			this.input = input;
+			this.name = input.name;
+		}
 		this.m = 0.0005;
 		this.Rd = 0.5;
 		this.Rvt = 0.1;
@@ -63,8 +65,8 @@ class TurbinDisk extends RootObject {
 		this.P1 = 3e5;
 		this.T1 = 293;
 		this.nz = 0.01;
-		this.hl = 0.01; // высота лопатки
-		this.bt = 0.05; // ширина решетки
+		this.hl = 0.01; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+		this.bt = 0.05; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 		this.ModeDiskSlot = 1;
 		this.ModeBladeSlot = 2;
 
@@ -163,7 +165,7 @@ class TurbinDisk extends RootObject {
 
 		let lastdot = this.BladeSlot.Data[this.BladeSlot.Ncalc-1];
 		this.Md_endface = lastdot.Tau0AlfaD * 2 * Math.PI * lastdot.R * lastdot.R * this.bt;
-		this.CMd_endface = 4 * this.Md_endface / (lastdot.ro * this.Omega * this.Omega * Math.pow(this.DiskSlot.m_Rmax, 5)); // шлихтинг, 1974, (5.55) 
+		this.CMd_endface = 4 * this.Md_endface / (lastdot.ro * this.Omega * this.Omega * Math.pow(this.DiskSlot.m_Rmax, 5)); // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, 1974, (5.55) 
 
 		this.Md = this.Md_DiskSlot + this.Md_BladeSlot + this.Md_endface;
 		this.CMd = this.CMd_DiskSlot + this.CMd_BladeSlot + this.CMd_endface;

@@ -12,7 +12,10 @@ class Slot extends RootObject {
 	constructor(input) {
 		super();
 
-		if (input == null) return;
+		if (input) {
+			this.input = input;
+			this.name = input.name;
+		}
 
 		this.g_iparams = null;// UI input 
 		this.outparams = null;// UI output table
@@ -23,7 +26,6 @@ class Slot extends RootObject {
 		//constants
 		this.Rg = 287;
 		this.Mode = 0; // режим расчет с переменной уголовой скорость
-		this.name = input.name;
 		this.m = 0.0015;
 		this.Rd = 0.5;
 		this.Rvt = 0.05;
@@ -36,7 +38,6 @@ class Slot extends RootObject {
 		this.Ncalc = 100;
 		this.Data = null;
 		this.output = new SlotOutput();
-		this.input = input;
 
 		this.C_TPSd_per_TPSw = 1.1;
 		this.PPS_law_wall = 2;

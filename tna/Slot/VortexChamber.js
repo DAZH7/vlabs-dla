@@ -150,8 +150,13 @@ class VortexChamber extends RootObject
 {
 	constructor(input) {
 		super();
-		this.input = input;
-		this.name = this.input.name;
+		if (input) {
+			this.input = input;
+			this.name = input.name;
+		}
+
+
+
 		this.output = new VortexChamberOutput();
 
 		// есть hdxcode::CopyData(obj, input);

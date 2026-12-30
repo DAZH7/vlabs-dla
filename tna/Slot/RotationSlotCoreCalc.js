@@ -11,14 +11,16 @@ class RotationSlot extends RootObject {
     constructor(_input) {
         super();
 
-        this.input = _input; 
+        if (_input) {
+            this.input = _input; 
+			this.name = _input.name;
+		}
+
         this.output = new RotationSlotOutput();
 
         this.g_iparams = null;// UI input 
         this.outparams = null;// UI output table
 
-
-        this.name = _input.name;
         this.dR = 0.0;
         this.dZ = 0.0;
         this.dL = 0.0;

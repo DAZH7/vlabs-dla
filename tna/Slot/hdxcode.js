@@ -1,16 +1,12 @@
 //________________________________
  // CalculatioEngine
  // hdxcode.js
- // 2026-01-20
- //
-
-
-
+ // 2026-12-30
  //================================
-//import SlotInput from "SlotInput.js";
-//import Slot from "Slot.js";
 
 
+const VERSION="20261230"
+const DEBUG = 0;
 
 
 const TypeHtmlCntrl = {Text: 0, Button: 1, Checker: 3, Selector: 4, Color: 5};
@@ -55,20 +51,28 @@ let g_defaultSelectedParamName = "CMd";
 let g_yparamGraffOuputskip = ["i_max", "dR", "LastError"];
 let g_xparamGraffOuput = "ReDisk"; 
 
-let DEBUG = 0;
 //--------------------------------------------------------------------------------------
 
 function onLoadPage()
 {
-	StateMenuDisabled(true);
+	try{
+		StateMenuDisabled(true);
 
-	let def_test_type_study_model = null;//VortexChamber
-	if (DEBUG == 1) {
-		def_test_type_study_model = 4;//VortexChamber
+		let def_test_type_study_model = null;//VortexChamber
+		if (DEBUG == 1) {
+			def_test_type_study_model = 4;//VortexChamber
+		}
+
+		//versionLabel = document.getElementById('idversionLabel');
+		//versionLabel.value = ;
+		InsertHtml("idversionLabel", MkTag("h4","Версия 1."+VERSION));
+		FillSelectorObjectToStudy(def_test_type_study_model);
+		}
+	catch (e) {
+		console.log(e);
+		ShowERROOR("onLoadPage", e);
 	}
 
-	FillSelectorObjectToStudy(def_test_type_study_model);
-	
 }
 function SwitchTheme() {
 	let theme = document.getElementById('theme');
@@ -291,10 +295,11 @@ function AddSlot(obj=null) {
 }
 //-------------------------------------------------------------
 function NewClearAll(curidTypeToStudy=-1) {
-	g_idTypeToStudy = curidTypeToStudy;
-	if(curidTypeToStudy==-1)
-		g_defName = "?";
+//	g_idTypeToStudy = curidTypeToStudy;
+//	if(curidTypeToStudy==-1)
+//		g_defName = "?";
 
+	ResetERROOR();
 	g_lines = [];
 	g_linesIndex = 0;
 	g_dataCore = [];
